@@ -53,7 +53,7 @@ git subtree pull --prefix=starters https://github.com/Coda-Dijon/codadvent-start
 
 | Jour | Titre | Langage | Statut |
 |---:|---|---|---|
-| 0 | Avant que tout commence (SockMatch) | | à faire |
+| 0 | Avant que tout commence (SockMatch) | PHP | fait |
 | 1 | | | |
 | 2 | | | |
 | 3 | | | |
