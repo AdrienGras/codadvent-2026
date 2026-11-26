@@ -35,7 +35,7 @@ Chaque matin, une fois la consigne récupérée, on regarde le profil du sujet d
 | INTERCAL | `intercal` (AUR, signalé périmé) | sortie comparée | aucune, c'est le principe | nombres en toutes lettres et en chiffres romains, opérateurs *mingle*/*select*, politesse obligatoire (`PLEASE`) | 5 | |
 | Unlambda | `unlambda` | sortie comparée | logique combinatoire pure | ni variables ni nombres | 5 | |
 | Chicken | à fournir (aucun paquet ; le `chicken` du dépôt Arch est CHICKEN **Scheme**) | sortie comparée | aucune | un seul mot-clé : `chicken` | 5 | |
-| Malbolge | `lmao` (AUR) | sortie comparée | aucune | conçu pour être impossible à programmer : à réserver à un « Hello World » | 5 | |
+| Malbolge | interpréteur à fournir (`lmao` dans l'AUR n'est qu'un assembleur HeLL → Malbolge) | sortie comparée | aucune | conçu pour être impossible à programmer : à réserver à un « Hello World » | 5 | |
 
 ## Lisp et fonctionnels
 
@@ -90,6 +90,8 @@ La première fois qu'un langage de cette liste est choisi :
 
 1. Installer l'outil : `sudo pacman -S <paquet>` (dépôts officiels) ou `paru -S <paquet>` (AUR). Pour un langage « à fournir », choisir un interpréteur et noter d'où il vient.
 2. Créer `extra-starters/<langage>/` sur le modèle des starters Coda : un `HelloWorld` nommé ou préfixé `codadvent` et son test, lancé par `make test` (framework de test natif, ou sortie comparée).
-3. Déclarer le langage dans `tools/lib/languages.mjs` avec son dossier de starter, pour que `start` le copie depuis `extra-starters/`. La CLI a son test `node:test` correspondant.
+3. Brancher la CLI :
+   - **la toute première fois** : `start` ne sait copier que depuis `starters/` ou `upstream/`. Ajouter à `LANGUAGES` (`tools/lib/languages.mjs`) un champ indiquant le dossier de starter, et le faire lire par `prepareWorkspace` (`tools/lib/workspace.mjs`), avec un test `node:test` qui prouve la copie depuis `extra-starters/` ;
+   - **pour chaque langage** : le déclarer dans `LANGUAGES` (`aliases`, `ext`, `testCmd` et dossier de starter).
 4. Documenter l'installation dans `extra-starters/README.md` et ajouter le langage à la liste « Langages » du [README](README.md).
 5. Le jour du commit de la solution, renseigner la colonne « Utilisé » ci-dessus (`jour N`).
