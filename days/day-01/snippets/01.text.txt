@@ -1,0 +1,3 @@
+Chaque symbole a un numéro.
+Chaque numéro correspond à une lettre.
+Certaines vérités se lisent… caractère par caractère.

@@ -13,6 +13,7 @@ tools/                 CLI de récupération des consignes (Node, sans dépendan
 LANGAGES.md            inventaire des langages ésotériques et atypiques
 days/day-XX/
 ├── CONSIGNE.md        énoncé du jour (converti depuis le site)
+├── README.md          mon compte rendu : méthode, lancement, pièges (quand il y a matière)
 ├── snippets/          squelettes de code présents dans la fiche
 ├── upstream/          sources officielles du jour (zip du site), tel quel
 └── <langage>/         ma solution du jour
@@ -57,8 +58,8 @@ git subtree pull --prefix=starters https://github.com/Coda-Dijon/codadvent-start
 
 | Jour | Titre | Langage | Statut |
 |---:|---|---|---|
-| 0 | Avant que tout commence (SockMatch) | PHP | fait |
-| 1 | | | |
+| 0 | [Avant que tout commence (SockMatch)](days/day-00/php/CORRECTION.md) | PHP | fait |
+| 1 | [Le message sous la surface](days/day-01/README.md) | Brainfuck | fait |
 | 2 | | | |
 | 3 | | | |
 | 4 | | | |
