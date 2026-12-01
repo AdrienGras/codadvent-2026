@@ -5,11 +5,17 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { LANGUAGES, resolveLanguage, findUpstreamDir } from "../lib/languages.mjs";
 
-test("LANGUAGES couvre les dix starters", () => {
+test("LANGUAGES couvre les dix starters Coda", () => {
   assert.deepEqual(
-    Object.keys(LANGUAGES).sort(),
+    Object.keys(LANGUAGES).filter((key) => !LANGUAGES[key].extra).sort(),
     ["c", "cobol", "csharp", "java", "kotlin", "php", "python", "rust", "scala", "typescript"],
   );
+});
+
+test("LANGUAGES déclare les langages atypiques de extra-starters/", () => {
+  assert.deepEqual(Object.keys(LANGUAGES).filter((key) => LANGUAGES[key].extra).sort(), ["brainfuck"]);
+  assert.equal(resolveLanguage("bf"), "brainfuck");
+  assert.equal(LANGUAGES.brainfuck.testCmd, "make test");
 });
 
 test("resolveLanguage accepte les alias, sans tenir compte de la casse", () => {
@@ -20,7 +26,7 @@ test("resolveLanguage accepte les alias, sans tenir compte de la casse", () => {
 });
 
 test("resolveLanguage lève en listant les langages valides", () => {
-  assert.throws(() => resolveLanguage("brainfuck"), /typescript/);
+  assert.throws(() => resolveLanguage("malbolge"), /typescript/);
 });
 
 test("findUpstreamDir retrouve le dossier officiel via ses alias", () => {

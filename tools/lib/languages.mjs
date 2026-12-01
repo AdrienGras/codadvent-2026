@@ -2,7 +2,7 @@ import { existsSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 
 /**
- * Langages des starters (clé = dossier dans starters/).
+ * Langages des starters (clé = dossier dans starters/, ou dans extra-starters/ si `extra`).
  * `aliases` sert à lire l'argument de la CLI et à reconnaître les dossiers des zips officiels (`c#`, `ts`...).
  * `testCmd` reprend le tableau du README des starters.
  */
@@ -21,6 +21,8 @@ export const LANGUAGES = {
   scala: { aliases: ["scala"], ext: "scala", testCmd: "sbt test" },
   kotlin: { aliases: ["kotlin", "kt"], ext: "kt", testCmd: "mvn test" },
   rust: { aliases: ["rust", "rs"], ext: "rs", testCmd: "cargo test" },
+  // Langages atypiques (voir LANGAGES.md)
+  brainfuck: { aliases: ["brainfuck", "bf"], ext: "bf", testCmd: "make test", extra: true },
 };
 
 /** Nom canonique d'un langage, ou null s'il est inconnu. */

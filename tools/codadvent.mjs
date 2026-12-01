@@ -16,6 +16,7 @@ import { assertCommands } from "./lib/system.mjs";
 const BASE_URL = "https://codadvent.fr/";
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const STARTERS = join(ROOT, "starters");
+const EXTRA_STARTERS = join(ROOT, "extra-starters");
 const rel = (p) => relative(process.cwd(), p) || ".";
 
 function run(cmd, args, options = {}) {
@@ -70,7 +71,7 @@ function start(day, langArg) {
   const dayDir = join(ROOT, "days", dayDirName(day));
   if (!existsSync(join(dayDir, "CONSIGNE.md"))) throw new Error(`consigne du jour ${day} absente : lance d'abord « pull ${day} »`);
   const lang = resolveWorkspaceLanguage(dayDir, langArg);
-  const { source, from, to } = prepareWorkspace({ dayDir, startersDir: STARTERS, lang });
+  const { source, from, to } = prepareWorkspace({ dayDir, startersDir: STARTERS, extraStartersDir: EXTRA_STARTERS, lang });
   console.log(`✓ ${rel(to)} créé depuis ${rel(from)}`);
   if (source === "upstream") {
     console.log("· projet officiel : garde son outillage, lis son README/pom/package.json pour lancer les tests");

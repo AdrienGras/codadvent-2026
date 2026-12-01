@@ -1,6 +1,6 @@
 import { cpSync, existsSync, mkdirSync, renameSync, rmSync } from "node:fs";
 import { basename, join } from "node:path";
-import { findLanguage, findUpstreamDir, resolveLanguage } from "./languages.mjs";
+import { LANGUAGES, findLanguage, findUpstreamDir, resolveLanguage } from "./languages.mjs";
 
 /**
  * Langage de travail : nom canonique d'un starter, ou à défaut un langage
@@ -15,14 +15,15 @@ export function resolveWorkspaceLanguage(dayDir, input) {
 }
 
 /**
- * Crée `dayDir/<lang>` : projet officiel du zip s'il existe dans ce langage, sinon starter.
+ * Crée `dayDir/<lang>` : projet officiel du zip s'il existe dans ce langage, sinon starter
+ * (pris dans `extraStartersDir` pour un langage atypique).
  * Ne touche jamais à un dossier existant.
  */
-export function prepareWorkspace({ dayDir, startersDir, lang }) {
+export function prepareWorkspace({ dayDir, startersDir, extraStartersDir, lang }) {
   const to = join(dayDir, lang);
   if (existsSync(to)) throw new Error(`${basename(dayDir)}/${lang} existe déjà : rien n'a été modifié`);
   const upstream = findUpstreamDir(join(dayDir, "upstream"), lang);
-  const from = upstream ?? join(startersDir, lang);
+  const from = upstream ?? join(LANGUAGES[lang]?.extra ? extraStartersDir : startersDir, lang);
   cpSync(from, to, { recursive: true });
   return { source: upstream ? "upstream" : "starter", from, to };
 }

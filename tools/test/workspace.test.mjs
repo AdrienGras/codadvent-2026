@@ -14,7 +14,7 @@ function setup() {
   writeFileSync(join(startersDir, "python", "tests", "test_hello.py"), "starter");
   mkdirSync(join(dayDir, "upstream", "ts", "src"), { recursive: true });
   writeFileSync(join(dayDir, "upstream", "ts", "src", "sock-matcher.ts"), "officiel");
-  return { startersDir, dayDir };
+  return { root, startersDir, dayDir };
 }
 
 test("prepareWorkspace copie le projet officiel quand le zip a le langage", () => {
@@ -32,6 +32,18 @@ test("prepareWorkspace part du starter sinon, fichiers cachés compris", () => {
   assert.equal(res.from, join(startersDir, "python"));
   assert.ok(existsSync(join(dayDir, "python", ".gitignore")));
   assert.ok(existsSync(join(dayDir, "python", "tests", "test_hello.py")));
+});
+
+test("prepareWorkspace copie depuis extra-starters/ un langage atypique", () => {
+  const { root, startersDir, dayDir } = setup();
+  const extraStartersDir = join(root, "extra-starters");
+  mkdirSync(join(extraStartersDir, "brainfuck", "tests"), { recursive: true });
+  writeFileSync(join(extraStartersDir, "brainfuck", "Makefile"), "test:");
+  const res = prepareWorkspace({ dayDir, startersDir, extraStartersDir, lang: "brainfuck" });
+  assert.equal(res.source, "starter");
+  assert.equal(res.from, join(extraStartersDir, "brainfuck"));
+  assert.equal(readFileSync(join(dayDir, "brainfuck", "Makefile"), "utf8"), "test:");
+  assert.ok(existsSync(join(dayDir, "brainfuck", "tests")));
 });
 
 test("prepareWorkspace refuse d'écraser un dossier déjà commencé, message en chemin relatif", () => {

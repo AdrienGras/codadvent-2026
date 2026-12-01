@@ -8,7 +8,7 @@ Mes solutions au [calendrier de l'Avent Coda](https://codadvent.fr/) : 25 défis
 
 ```
 starters/              copie des starters Coda (git subtree) — ne pas modifier
-extra-starters/        starters des langages atypiques (créé au premier langage atypique choisi)
+extra-starters/        starters des langages atypiques (voir extra-starters/README.md)
 tools/                 CLI de récupération des consignes (Node, sans dépendance)
 LANGAGES.md            inventaire des langages ésotériques et atypiques
 days/day-XX/
@@ -42,7 +42,7 @@ node tools/codadvent.mjs start 3 python    # prépare days/day-03/python/
 
 Ensuite : tests au vert, puis un commit par jour (`day-03: <titre> (python)`).
 
-Langages : `c`, `cobol`, `csharp` (`c#`, `cs`), `java`, `php`, `typescript` (`ts`), `python` (`py`), `scala`, `kotlin` (`kt`), `rust` (`rs`) — plus tout langage fourni uniquement par les sources officielles du jour (nom du dossier dans `upstream/`, ex. `go`).
+Langages : `c`, `cobol`, `csharp` (`c#`, `cs`), `java`, `php`, `typescript` (`ts`), `python` (`py`), `scala`, `kotlin` (`kt`), `rust` (`rs`) — les langages atypiques déjà outillés dans [`extra-starters/`](extra-starters/README.md) : `brainfuck` (`bf`) — plus tout langage fourni uniquement par les sources officielles du jour (nom du dossier dans `upstream/`, ex. `go`).
 
 Envie d'un langage ésotérique ou atypique (LOLCODE, Brainfuck, Scheme, Haskell, Prolog, APL…) ? Voir [`LANGAGES.md`](LANGAGES.md) : grille pour juger si le sujet du jour s'y prête, inventaire, et procédure pour outiller un nouveau langage.
 
