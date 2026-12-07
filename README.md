@@ -60,7 +60,7 @@ git subtree pull --prefix=starters https://github.com/Coda-Dijon/codadvent-start
 |---:|---|---|---|
 | 0 | [Avant que tout commence (SockMatch)](days/day-00/php/CORRECTION.md) | PHP | fait |
 | 1 | [Le message sous la surface](days/day-01/README.md) | Brainfuck | fait |
-| 2 | | | |
+| 2 | [Le registre corrompu](days/day-02/java/src/main/java/enfants/SantaRegistry.java) | Java | fait |
 | 3 | | | |
 | 4 | | | |
 | 5 | | | |
