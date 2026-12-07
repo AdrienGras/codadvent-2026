@@ -23,6 +23,7 @@ export const LANGUAGES = {
   rust: { aliases: ["rust", "rs"], ext: "rs", testCmd: "cargo test" },
   // Langages atypiques (voir LANGAGES.md)
   brainfuck: { aliases: ["brainfuck", "bf"], ext: "bf", testCmd: "make test", extra: true },
+  befunge: { aliases: ["befunge", "befunge-98", "befunge98", "b98"], ext: "b98", testCmd: "make test", extra: true },
 };
 
 /** Nom canonique d'un langage, ou null s'il est inconnu. */

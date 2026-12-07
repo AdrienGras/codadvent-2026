@@ -1,0 +1,5 @@
+a"!dlroW olleH">:#,_@
+
+Codadvent : affiche Hello World! suivi d un retour a la ligne.
+Le pointeur part en haut a gauche vers la droite et s arrete sur @ :
+les lignes suivantes ne sont jamais executees, elles servent de commentaire.

@@ -7,6 +7,7 @@ Inventaire et grille de choix : [`LANGAGES.md`](../LANGAGES.md).
 | Langage | Dossier | Interpréteur | Tests | Lancer les tests |
 |---|---|---|---|---|
 | Brainfuck | [`brainfuck/`](brainfuck) | `beef` 1.2 (AUR) | sortie comparée | `make test` |
+| Befunge-98 | [`befunge/`](befunge) | `cfunge` 1.001 (AUR) | sortie comparée | `make test` |
 
 ## Tests « sortie comparée »
 
@@ -36,3 +37,24 @@ cd .. && git clone https://aur.archlinux.org/beef.git && cd beef && makepkg -si
 - **Commentaires** : tout caractère hors des huit instructions est ignoré, **sauf `!`**, que `beef` prend pour le début d'une entrée embarquée dans le programme : le reste du fichier n'est alors plus exécuté. Ne pas en mettre dans les commentaires, pas plus que `+ - < > [ ] , .`.
 - **Sortie dans un terminal** : quand sa sortie est un terminal, `beef` échappe chaque octet non ASCII (`[Invalid UTF-8] \xc3` au lieu de `é`). Vers un fichier ou un pipe, les octets sortent bruts. `make run` passe donc par `| cat` ; en direct, lancer `beef codadvent.bf < entrée | cat`.
 - Cases d'un octet (0 à 255, avec débordement), bande extensible.
+
+## Befunge-98
+
+### Installation (Arch / CachyOS)
+
+Le `check()` du PKGBUILD appelle `ctest -k0`, option refusée par CMake 4 : on construit sans la vérification.
+
+```bash
+git clone https://aur.archlinux.org/cfunge.git && cd cfunge
+makepkg -si --nocheck
+```
+
+### Déboguer
+
+`make -s trace < entrée` lance `cfunge -t 9` : une ligne par instruction exécutée (position et caractère), puis la pile **avant** l'instruction, sommet à gauche. `LEVEL=5` n'affiche que les instructions.
+
+### À savoir
+
+- **Commentaires** : tout texte que le pointeur ne traverse jamais. Le starter met les siens sous le `@`.
+- **Boucle infinie** : un caractère décalé d'une colonne suffit à envoyer le pointeur dans le vide ; l'espace s'enroule et le programme ne s'arrête plus. Lancer avec `timeout 5 make run` en cas de doute.
+- `&` lit un entier, `~` un caractère ; `a` empile 10, le code du retour à la ligne.
