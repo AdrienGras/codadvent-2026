@@ -63,7 +63,7 @@ git subtree pull --prefix=starters https://github.com/Coda-Dijon/codadvent-start
 | 2 | [Le registre corrompu](days/day-02/java/src/main/java/enfants/SantaRegistry.java) | Java | fait |
 | 3 | [Une histoire de sauvegarde](days/day-03/README.md) | Bash (cron) | fait |
 | 4 | [Un rythme instable](days/day-04/README.md) | Befunge-98 | fait |
-| 5 | | | |
+| 5 | [Un classement sous influence](days/day-05/README.md) | SQL (SQLite) | fait |
 | 6 | | | |
 | 7 | | | |
 | 8 | | | |
