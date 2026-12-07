@@ -1,0 +1,6 @@
+✅ Moyenne des GQS valides : 190.8
+
+3 lignes à corriger :
+    Ligne 12 : 🎄abc
+    Ligne 99 : ☃❄1
+    Ligne 10999 : 🦌2023

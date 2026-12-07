@@ -1,0 +1,102 @@
+💭 GQS (Glacial Quantifier Symbols) : base 5, chiffres de -2 à 2.
+💭 Version robuste : une ligne corrompue lève une erreur (🚧) au lieu de faire paniquer
+💭 le programme ; l'appelant l'attrape avec 🆗 / 🙅 et continue avec la ligne suivante.
+
+🐇 ⛄ 🍇
+  💭 Valeur décimale d'une ligne GQS, par la méthode de Horner :
+  💭 ✦*0❄ = ((2 × 5 + 1) × 5 + 0) × 5 - 1 = 274, sans puissance ni retournement de la chaîne.
+  💭 ➡️ 🔢🚧🚧 : la méthode renvoie un 🔢 ou lève une erreur de type 🚧 (méthode « error-prone »).
+  🐇❗️ 🔢 gqs 🔡 ➡️ 🔢🚧🚧 🍇
+    💭 📐 compte les octets : 0 octet = ligne vide, ce n'est pas un nombre.
+    ↪️ 📐gqs❗️ 🙌 0 🍇
+      🚨🆕🚧 🔤ligne vide🔤❗️
+    🍉
+    🍿 🔤☃🔤 ➡️ -2  🔤❄🔤 ➡️ -1  🔤0🔤 ➡️ 0  🔤*🔤 ➡️ 1  🔤✦🔤 ➡️ 2 🍆 ➡️ symboles
+    0 ➡️ 🖍🆕valeur
+    💭 🎶 découpe la chaîne en graphèmes : ☃ (3 octets) ou 🦌 (4 octets) comptent pour un symbole.
+    🔂 symbole 🎶gqs❗️ 🍇
+      💭 🐽 sur un dictionnaire renvoie un optionnel. ↪️ … ➡️ chiffre n'entre dans le bloc
+      💭 que s'il contient une valeur, déballée dans chiffre ; sinon on passe au 🙅.
+      ↪️ 🐽symboles symbole❗️ ➡️ chiffre 🍇
+        🤜valeur ✖️ 5🤛 ➕ chiffre ➡️ 🖍valeur
+      🍉
+      🙅 🍇
+        🚨🆕🚧 🔤symbole inconnu « 🧲symbole🧲 »🔤❗️
+      🍉
+    🍉
+    ↩️ valeur
+  🍉
+
+  💭 Moyenne somme / nombre, arrondie au dixième et mise en texte : 1909 / 10 → « 190.9 ».
+  💭 Piège : 🔡 sur un 💯 avec une précision TRONQUE (🔡 190.86 1❗️ donne « 190.8 »), et un
+  💭 réel comme 0.3 vaut en mémoire 0.29999… On arrondit donc en dixièmes entiers avec 🏇,
+  💭 puis on assemble le texte avec des divisions entières.
+  🐇❗️ 📊 somme 🔢 nombre 🔢 ➡️ 🔡 🍇
+    🔢🏇🤜💯somme❗️ ✖️ 10.0 ➗ 💯nombre❗️🤛❗️❗️ ➡️ dixiemes
+    🔤🔤 ➡️ 🖍🆕signe
+    ↪️ dixiemes ◀️ 0 🍇
+      🔤-🔤 ➡️ 🖍signe
+    🍉
+    🏧dixiemes❗️ ➡️ positif
+    ↩️ 🔤🧲signe🧲🧲positif ➗ 10🧲.🧲positif 🚮 10🧲🔤
+  🍉
+
+  💭 Rapport complet pour le contenu d'un fichier GQS : moyenne des lignes valides,
+  💭 puis les lignes à corriger, numérotées à partir de 1.
+  🐇❗️ 📋 texte 🔡 ➡️ 🔡 🍇
+    🔫texte 🔤❌n🔤❗️ ➡️ 🖍🆕lignes
+    💭 Un fichier qui finit par un retour à la ligne laisse une dernière « ligne » vide après
+    💭 le découpage : ce n'est pas une donnée, on la retire (🐼 = retirer le dernier élément).
+    ↪️ 📏lignes❓ ▶️ 0 🍇
+      ↪️ 📐🐽lignes 📏lignes❓ ➖ 1❗️❗️ 🙌 0 🍇
+        🐼lignes❗️
+      🍉
+    🍉
+
+    0 ➡️ 🖍🆕somme
+    0 ➡️ 🖍🆕valides
+    0 ➡️ 🖍🆕numero
+    🆕🍨🐚🔡🍆❗️ ➡️ 🖍🆕aCorriger
+    🔂 brute lignes 🍇
+      numero ⬅️➕ 1
+      💭 Fichier Windows (CRLF) : le ❌r reste en fin de ligne après le découpage sur ❌n.
+      brute ➡️ 🖍🆕ligne
+      ↪️ ⛳brute 🔤❌r🔤❗️ 🍇
+        🔪brute 0 📏🎶brute❗️❓ ➖ 1❗️ ➡️ 🖍ligne
+      🍉
+      💭 🆗 tente l'appel « error-prone » : succès → bloc 🆗 avec la valeur,
+      💭 erreur → bloc 🙅 avec l'erreur. Rien ne remonte : la boucle continue.
+      🆗 valeur 🔢🐇⛄ ligne❗️ 🍇
+        somme ⬅️➕ valeur
+        valides ⬅️➕ 1
+      🍉
+      🙅 erreur 🍇
+        🐻aCorriger 🔤    Ligne 🧲numero🧲 : 🧲ligne🧲🔤❗️
+      🍉
+    🍉
+
+    🆕🍨🐚🔡🍆❗️ ➡️ 🖍🆕rapport
+    ↪️ valides 🙌 0 🍇
+      🐻rapport 🔤❌❌ Aucune donnée GQS valide🔤❗️
+    🍉
+    🙅 🍇
+      🐻rapport 🔤✅ Moyenne des GQS valides : 🧲📊🐇⛄ somme valides❗️🧲🔤❗️
+    🍉
+    🐻rapport 🔤🔤❗️
+    📏aCorriger❓ ➡️ nombreACorriger
+    ↪️ nombreACorriger 🙌 0 🍇
+      🐻rapport 🔤Aucune ligne à corriger.🔤❗️
+    🍉
+    🙅↪️ nombreACorriger 🙌 1 🍇
+      🐻rapport 🔤1 ligne à corriger :🔤❗️
+    🍉
+    🙅 🍇
+      🐻rapport 🔤🧲nombreACorriger🧲 lignes à corriger :🔤❗️
+    🍉
+    🔂 ligneACorriger aCorriger 🍇
+      🐻rapport ligneACorriger❗️
+    🍉
+    💭 🆕🔡 liste séparateur : l'équivalent d'un join.
+    ↩️ 🆕🔡 rapport 🔤❌n🔤❗️
+  🍉
+🍉

@@ -1,0 +1,60 @@
+📦 testtube 🏠
+📜 🔤codadvent.emojic🔤
+
+💭 testtube n'affiche que la valeur obtenue en cas d'échec : la description dit donc ce qui est attendu.
+🐇 🦔 🧪 🍇
+  💭 Assertion maison : la ligne doit être refusée (erreur levée), avec ce message.
+  ❗️ 💥 gqs 🔡 message 🔡 🍇
+    🆗 valeur 🔢🐇⛄ gqs❗️ 🍇
+      🙁👇 🔤« 🧲gqs🧲 » doit être refusée, mais vaut 🧲valeur🧲🔤❗️
+    🍉
+    🙅 erreur 🍇
+      🔡👇 💬erreur❗️ message 🔤« 🧲gqs🧲 » est refusée : 🧲message🧲🔤❗️
+    🍉
+  🍉
+
+  ✒️ ❗️ 🏁 🍇
+    💭 Les cas des tests officiels (upstream/ts/tests/parser.spec.ts).
+    💭 🍺 déballe le résultat : une erreur ferait paniquer la suite de tests.
+    🔢👇 🍺🔢🐇⛄ 🔤☃🔤❗️ -2 🔤☃ vaut -2🔤❗️
+    🔢👇 🍺🔢🐇⛄ 🔤❄🔤❗️ -1 🔤❄ vaut -1🔤❗️
+    🔢👇 🍺🔢🐇⛄ 🔤0🔤❗️ 0 🔤0 vaut 0🔤❗️
+    🔢👇 🍺🔢🐇⛄ 🔤*🔤❗️ 1 🔤* vaut 1🔤❗️
+    🔢👇 🍺🔢🐇⛄ 🔤✦🔤❗️ 2 🔤✦ vaut 2🔤❗️
+    🔢👇 🍺🔢🐇⛄ 🔤✦*0❄🔤❗️ 274 🔤✦*0❄ vaut 274🔤❗️
+    🔢👇 🍺🔢🐇⛄ 🔤✦**🔤❗️ 56 🔤✦** vaut 56🔤❗️
+    🔢👇 🍺🔢🐇⛄ 🔤✦00*0❄✦🔤❗️ 31372 🔤✦00*0❄✦ vaut 31372🔤❗️
+
+    💭 Lignes corrompues : refusées, sans panique.
+    💥👇 🔤*❄🧝🔤 🔤symbole inconnu « 🧝 »🔤❗️
+    💥👇 🔤☃❄1🔤 🔤symbole inconnu « 1 »🔤❗️
+    💥👇 🔤🦌2023🔤 🔤symbole inconnu « 🦌 »🔤❗️
+    💥👇 🔤🔤 🔤ligne vide🔤❗️
+
+    💭 Moyenne arrondie au dixième (et non tronquée).
+    🔡👇 📊🐇⛄ 1909 10❗️ 🔤190.9🔤 🔤1909 / 10 donne 190.9🔤❗️
+    🔡👇 📊🐇⛄ 2 3❗️ 🔤0.7🔤 🔤2 / 3 s'arrondit à 0.7🔤❗️
+    🔡👇 📊🐇⛄ 1 3❗️ 🔤0.3🔤 🔤1 / 3 s'arrondit à 0.3🔤❗️
+    🔡👇 📊🐇⛄ 0 5❗️ 🔤0.0🔤 🔤0 / 5 donne 0.0🔤❗️
+    🔡👇 📊🐇⛄ -1 3❗️ 🔤-0.3🔤 🔤-1 / 3 s'arrondit à -0.3🔤❗️
+    🔡👇 📊🐇⛄ -548 4❗️ 🔤-137.0🔤 🔤-548 / 4 donne -137.0🔤❗️
+
+    💭 Rapport complet.
+    🔡👇 📋🐇⛄ 🔤✦*0❄❌n*❄🧝❌n**🔤❗️
+      🔤✅ Moyenne des GQS valides : 140.0❌n❌n1 ligne à corriger :❌n    Ligne 2 : *❄🧝🔤
+      🔤274 et 6 valides, ligne 2 à corriger🔤❗️
+    🔡👇 📋🐇⛄ 🔤✦❌n*❌n🔤❗️
+      🔤✅ Moyenne des GQS valides : 1.5❌n❌nAucune ligne à corriger.🔤
+      🔤le retour à la ligne final n'est pas une ligne vide🔤❗️
+    🔡👇 📋🐇⛄ 🔤✦❌r❌n*❌r❌n🔤❗️
+      🔤✅ Moyenne des GQS valides : 1.5❌n❌nAucune ligne à corriger.🔤
+      🔤les fins de ligne Windows (CRLF) sont acceptées🔤❗️
+    🔡👇 📋🐇⛄ 🔤🎄abc❌n❌n🦌🔤❗️
+      🔤❌❌ Aucune donnée GQS valide❌n❌n3 lignes à corriger :❌n    Ligne 1 : 🎄abc❌n    Ligne 2 : ❌n    Ligne 3 : 🦌🔤
+      🔤sans ligne valide, pas de moyenne (ni division par zéro)🔤❗️
+  🍉
+🍉
+
+🏁 ➡️ 🔢 🍇
+  ↩️ 👔🆕🦔❗️❗️
+🍉

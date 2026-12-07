@@ -1,0 +1,29 @@
+📦 files 🏠
+📜 🔤codadvent.emojic🔤
+
+💭 make run INPUT=../upstream/gqs.txt
+💭 🏁 ➡️ 🔢 : le bloc de démarrage renvoie le code de sortie du programme.
+🏁 ➡️ 🔢 🍇
+  💭 🎞🐇💻❗️ : arguments de la ligne de commande, l'index 0 étant le programme.
+  🎞🐇💻❗️ ➡️ arguments
+  ↪️ 📏arguments❓ ◀️ 2 🍇
+    😀 🔤Usage : main <fichier GQS>🔤❗️
+    ↩️ 1
+  🍉
+  🐽arguments 1❗️ ➡️ chemin
+
+  💭 📇🐇📄 lit tout le fichier en octets (📇) et peut lever une erreur : 🆗 / 🙅 la traite.
+  🆗 octets 📇🐇📄 chemin❗️ 🍇
+    💭 🔡 décode les octets en UTF-8 ; il renvoie un optionnel, vide si l'UTF-8 est invalide.
+    ↪️ 🔡octets❗️ ➡️ texte 🍇
+      😀 📋🐇⛄ texte❗️❗️
+      ↩️ 0
+    🍉
+    😀 🔤🧲chemin🧲 n'est pas un texte UTF-8 valide🔤❗️
+    ↩️ 1
+  🍉
+  🙅 erreur 🍇
+    😀 🔤Lecture impossible de 🧲chemin🧲 : 🧲💬erreur❗️🧲🔤❗️
+    ↩️ 1
+  🍉
+🍉
