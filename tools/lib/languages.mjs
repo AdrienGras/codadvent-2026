@@ -24,6 +24,7 @@ export const LANGUAGES = {
   // Langages atypiques (voir LANGAGES.md)
   brainfuck: { aliases: ["brainfuck", "bf"], ext: "bf", testCmd: "make test", extra: true },
   befunge: { aliases: ["befunge", "befunge-98", "befunge98", "b98"], ext: "b98", testCmd: "make test", extra: true },
+  emojicode: { aliases: ["emojicode", "emojic", "🍇"], ext: "emojic", testCmd: "make test", extra: true },
 };
 
 /** Nom canonique d'un langage, ou null s'il est inconnu. */

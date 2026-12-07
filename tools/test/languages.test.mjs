@@ -13,13 +13,16 @@ test("LANGUAGES couvre les dix starters Coda", () => {
 });
 
 test("LANGUAGES déclare les langages atypiques de extra-starters/", () => {
-  assert.deepEqual(Object.keys(LANGUAGES).filter((key) => LANGUAGES[key].extra).sort(), ["befunge", "brainfuck"]);
+  assert.deepEqual(Object.keys(LANGUAGES).filter((key) => LANGUAGES[key].extra).sort(), ["befunge", "brainfuck", "emojicode"]);
   assert.equal(resolveLanguage("bf"), "brainfuck");
   assert.equal(LANGUAGES.brainfuck.testCmd, "make test");
   assert.equal(resolveLanguage("befunge-98"), "befunge");
   assert.equal(resolveLanguage("b98"), "befunge");
   assert.equal(LANGUAGES.befunge.ext, "b98");
   assert.equal(LANGUAGES.befunge.testCmd, "make test");
+  assert.equal(resolveLanguage("emojic"), "emojicode");
+  assert.equal(LANGUAGES.emojicode.ext, "emojic");
+  assert.equal(LANGUAGES.emojicode.testCmd, "make test");
 });
 
 test("resolveLanguage accepte les alias, sans tenir compte de la casse", () => {
