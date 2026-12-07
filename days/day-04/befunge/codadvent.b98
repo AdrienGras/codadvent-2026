@@ -1,0 +1,31 @@
+&05p1v                                                        | lire n, le ranger en (0,5) ; i = 1 ; descendre
+     >:05g`#@_"GNID",,,,:2%v                                  | fin si i > n ; afficher DING ; i % 2, descendre
+                          v_"GNOD-",,,,,:4%v                  | pair : afficher -DONG ; i % 4, descendre (impair : descendre)
+                                          v_"GNALC-",,,,,,v   | multiple de 4 : afficher -CLANG (sinon : descendre)
+     ^ +1,a               <               <               <   | vers la gauche : retour à la ligne, i + 1, remonter au >
+n                                                             | case variable : 05p y écrit n
+
+Codadvent jour 4 : les clochettes du traîneau.
+Lit n sur l'entrée standard, écrit un son par clochette de 1 à n.
+
+Le pointeur part de (0,0) vers la droite. Il ne descend jamais sous la ligne 5 :
+tout ce qui suit est du commentaire, jamais exécuté, comme la colonne de droite.
+
+Ligne 0  &05p   lire n, le ranger dans la case (0,5), marquée « n » plus haut.
+         1v     pile : i = 1, puis descendre dans la boucle.
+Ligne 1  >      tête de boucle. Pile : i.
+         :05g`  pousser i > n.
+         #@_    si i > n, le « _ » renvoie à gauche sur « @ » : fin.
+                sinon il laisse passer à droite (« # » saute le « @ » à l'aller).
+         "GNID",,,,     afficher DING (chaîne empilée à l'envers).
+         :2%v           i % 2, puis descendre sur le « _ » de la ligne 2.
+Ligne 2  _      i % 2 nul (pair) : à droite ; impair : à gauche, puis « v ».
+         "GNOD-",,,,,   afficher -DONG.
+         :4%v           i % 4, puis descendre sur le « _ » de la ligne 3.
+Ligne 3  _      i % 4 nul : à droite ; sinon : à gauche, puis « v ».
+         "GNALC-",,,,,, afficher -CLANG.
+Ligne 4  les trois branches tombent sur un « < » et filent vers la gauche.
+         +1,a   lu de droite à gauche : a, (retour à la ligne) puis 1+ (i = i + 1).
+         ^      remonter sur le « > » de la ligne 1.
+
+Un impair n'est jamais multiple de 4 : la branche impaire ne teste pas CLANG.

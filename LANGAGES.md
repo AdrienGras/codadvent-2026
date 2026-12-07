@@ -26,7 +26,7 @@ Chaque matin, une fois la consigne récupérée, on regarde le profil du sujet d
 |---|---|---|---|---|:---:|---|
 | LOLCODE | `lci-git` (AUR) | sortie comparée | lisible, fonctions, boucles, concaténation (`SMOOSH`) | tableaux (`BUKKIT`) limités, pas de fichiers | 2 | |
 | Brainfuck | `beef` (AUR), outillé dans `extra-starters/brainfuck` | sortie comparée | 8 instructions, rapide | nombres > 255, affichage décimal et comparaisons à coder soi-même | 4 | jour 1 |
-| Befunge-98 | `cfunge` (AUR) | sortie comparée | pile, lecture et affichage de nombres intégrés | code en 2D difficile à faire évoluer, aucune structure | 4 | |
+| Befunge-98 | `cfunge` (AUR, `makepkg --nocheck`), outillé dans `extra-starters/befunge` | sortie comparée | pile, lecture et affichage de nombres intégrés | code en 2D difficile à faire évoluer, aucune structure | 4 | jour 4 |
 | Emojicode | `emojicode` (AUR, 1.0 beta 2 de 2019) | sortie comparée | vrai langage objet typé : classes, listes, dictionnaires | chaîne d'outils ancienne et peut-être capricieuse, doc rare | 3 | |
 | Rockstar | `rockstar-bin` (AUR) | sortie comparée | fonctions, tableaux, chaînes, sous forme de paroles de chanson | littéraux « poétiques », découpage de texte limité | 2 | |
 | Whitespace | à fournir (aucun paquet) | sortie comparée | pile, tas, lecture de nombres | code invisible : espaces, tabulations, retours à la ligne | 4 | |
